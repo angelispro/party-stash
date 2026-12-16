@@ -1,0 +1,292 @@
+/* Party Stash: the campaign book (Bestiary 0.54 and Lorekeeper 1.41's Hunters' Log dress for Raiders, a plain book elsewhere).
+   Everything is scoped to .party-stash windows. Type: 12.8 / 16 / 20 / 25 / 31, with the book's 40px title. */
+@font-face { font-family: "PS Almendra"; src: url(../assets/fonts/Almendra-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "PS Caveat"; src: url(../assets/fonts/Caveat-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "PS Garamond"; src: url(../assets/fonts/EBGaramond-400.woff2) format("woff2"); font-style: normal; font-display: swap; }
+@font-face { font-family: "PS Garamond"; src: url(../assets/fonts/EBGaramond-400i.woff2) format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: "PS Fell SC"; src: url(../assets/fonts/IMFellEnglishSC-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "PS Runic"; src: url(../assets/fonts/NotoSansRunic-400.woff2) format("woff2"); font-display: swap; }
+
+.party-stash {
+  --ps-board: #213650; --ps-board-img: url(../assets/norse/cover.jpg); --ps-paper: #e8dec5; --ps-paper-img: url(../assets/norse/paper.jpg);
+  --ps-bar: #16243a; --ps-bar-field: #0f1a2c; --ps-trim: #c8a45c; --ps-on-bar: #e9e1cc;
+  --ps-ink: #2a2018; --ps-dim: #4f4436; --ps-muted: #5e5040; --ps-title: #7a2e14; --ps-rub: #8a2a16; --ps-accent: #2f4a66; --ps-hand: #23324a;
+  --ps-wood: #3a2a1c url(../assets/norse/wood.png) center / cover; --ps-on-wood: #f1e8d2; --ps-on-wood-soft: #e2d6bc;
+  --ps-plate: #22364c; --ps-knot-cord: rgba(42, 32, 24, 0.92); --ps-knot-core: #e7dcc0;
+  --ps-display: "PS Almendra", "Almendra", "IM Fell English SC", Georgia, serif;
+  --ps-caps: "PS Fell SC", "IM Fell English SC", Georgia, serif;
+  --ps-read: "PS Garamond", "EB Garamond", Georgia, serif;
+  --ps-runic: "PS Runic", "Noto Sans Runic", "Segoe UI Historic", sans-serif;
+  --ps-handf: "PS Caveat", "Caveat", cursive;
+}
+.party-stash .window-content { padding: 0; background: #0c0d0f; overflow: hidden; color: var(--ps-ink); }
+.party-stash .ps-cover { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 14px; background: var(--ps-board) var(--ps-board-img) center / cover; }
+.party-stash .ps-cover.ps-look-plain { --ps-board-img: none; --ps-board: #1c2a45; }
+.party-stash .ps-book { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 3px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.45); }
+.party-stash .ps-book.solo { grid-template-columns: minmax(0, 1fr); }
+.party-stash .ps-book.ps-wideleft { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.party-stash .ps-leaf { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--ps-paper) var(--ps-paper-img) center / cover no-repeat; color: var(--ps-ink); font-family: var(--ps-read); font-size: 16px; line-height: 1.4; }
+.party-stash .ps-look-plain .ps-leaf { --ps-paper-img: url(../assets/paper-plain.jpg); }
+.party-stash .ps-book:not(.solo) .ps-leaf:first-child { border-radius: 3px 0 0 3px; box-shadow: inset -26px 0 30px -22px rgba(0, 0, 0, 0.45); }
+.party-stash .ps-book:not(.solo) .ps-leaf:last-child { border-radius: 0 3px 3px 0; box-shadow: inset 26px 0 30px -22px rgba(0, 0, 0, 0.4); }
+.party-stash .ps-book.solo .ps-leaf { border-radius: 3px; box-shadow: inset 0 0 46px rgba(60, 40, 20, 0.22); }
+.party-stash .ps-page { position: absolute; inset: 56px 44px 64px; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(42, 32, 24, 0.4) transparent; padding-right: 4px; }
+.party-stash .ps-rule { position: absolute; left: 68px; right: 68px; height: 18px; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap;
+  border-block: 1px solid rgba(42, 32, 24, 0.7); font-family: var(--ps-runic); font-size: 11.5px; letter-spacing: 0.35em; color: rgba(42, 32, 24, 0.82); }
+.party-stash .ps-look-plain .ps-rule { height: 4px; border-block-color: rgba(42, 32, 24, 0.45); }
+.party-stash .ps-rule.top { top: 22px; } .party-stash .ps-rule.foot { bottom: 36px; }
+.party-stash .ps-knot { position: absolute; width: 46px; height: 46px; pointer-events: none; }
+.party-stash .ps-look-plain .ps-knot { display: none; }
+.party-stash .ps-knot.tl { top: 8px; left: 12px; } .party-stash .ps-knot.tr { top: 8px; right: 12px; transform: scaleX(-1); }
+.party-stash .ps-knot.bl { bottom: 8px; left: 12px; transform: scaleY(-1); } .party-stash .ps-knot.br { bottom: 8px; right: 12px; transform: scale(-1, -1); }
+.party-stash .ps-folio { position: absolute; bottom: 12px; left: 72px; right: 72px; display: flex; align-items: baseline; gap: 14px; font-family: var(--ps-caps); font-size: 16px; color: var(--ps-dim); }
+.party-stash .ps-pg::before, .party-stash .ps-pg::after { content: "\16EB"; font-family: var(--ps-runic); margin: 0 5px; color: var(--ps-rub); }
+.party-stash .ps-over { margin-left: auto; font-family: var(--ps-read); font-style: italic; }
+
+/* the plate bar */
+.party-stash .ps-bar { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; background: var(--ps-bar); border-top: 2px solid var(--ps-trim); border-radius: 3px; padding: 10px 12px; }
+.party-stash .ps-bb { flex: none; width: auto; height: auto; margin: 0; font-family: var(--ps-caps); font-size: 17px; letter-spacing: 0.04em; color: var(--ps-on-bar); background: transparent; border: 1px solid rgba(233, 225, 204, 0.42); border-radius: 3px; padding: 6px 14px; min-height: 44px; line-height: 1.1; cursor: pointer; box-shadow: none; }
+.party-stash .ps-bb:hover:not(:disabled) { background: rgba(233, 225, 204, 0.08); }
+.party-stash .ps-bb.ps-on, .party-stash .ps-bb.ps-main { border-color: var(--ps-trim); color: #e8c77a; }
+.party-stash .ps-bb:disabled { opacity: 0.6; cursor: default; }
+.party-stash .ps-bb:focus-visible { outline: 2px solid var(--ps-trim); outline-offset: 2px; }
+.party-stash .ps-space { flex: 1 1 auto; }
+.party-stash .ps-barnote { align-self: center; font-style: italic; color: var(--ps-on-bar); font-family: var(--ps-read); font-size: 16px; }
+
+/* book type */
+.party-stash .ps-ttl { margin: 0; border: 0; font-family: var(--ps-display); font-weight: 400; font-size: 40px; line-height: 1.05; color: var(--ps-title); text-wrap: balance; }
+.party-stash .ps-under { font-style: italic; font-size: 18px; color: var(--ps-dim); }
+.party-stash .ps-fresh { font-style: italic; color: var(--ps-accent); }
+.party-stash .ps-empty { font-style: italic; color: var(--ps-muted); margin: 18px 0; }
+.party-stash .ps-drop { margin: 18px 0 0; text-align: center; font-style: italic; font-size: 16px; color: var(--ps-muted); border: 1px dashed rgba(42, 32, 24, 0.4); padding: 10px; border-radius: 2px; }
+.party-stash .ps-hd { display: flex; align-items: center; gap: 14px; margin: 18px 0 4px; border: 0; font-family: var(--ps-display); font-weight: 400; font-size: 21px; color: var(--ps-rub); }
+.party-stash .ps-hd.ps-first { margin-top: 0; }
+.party-stash .ps-hd::before, .party-stash .ps-hd::after { content: ""; flex: 1; border-top: 1px solid rgba(42, 32, 24, 0.55); }
+.party-stash .ps-tag { display: inline-flex; align-items: baseline; gap: 8px; padding: 3px 14px 3px 10px; border-radius: 3px; color: var(--ps-on-wood); background: var(--ps-wood);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.25); font-family: var(--ps-display); font-size: 20px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); }
+.party-stash .ps-tag small { font-family: var(--ps-read); font-style: italic; font-size: 15px; color: var(--ps-on-wood-soft); text-shadow: none; }
+.party-stash .ps-look-plain .ps-tag { background: var(--ps-plate); }
+.party-stash .ps-purse { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 12px 0 4px; }
+.party-stash .ps-new { font-family: var(--ps-caps); font-size: 13px; letter-spacing: 0.04em; color: var(--ps-accent); border-bottom: 1.5px solid var(--ps-accent); line-height: 1.1; }
+.party-stash .ps-hand { font-family: var(--ps-handf); font-weight: 600; font-size: 20px; line-height: 1.1; color: var(--ps-hand); }
+
+/* contents rows */
+.party-stash .ps-ln { display: grid; grid-template-columns: 34px auto minmax(14px, 1fr) auto auto; column-gap: 10px; align-items: baseline; padding: 6px 0; }
+.party-stash .ps-ic { width: 30px; height: 30px; align-self: center; border: 1px solid rgba(42, 32, 24, 0.55); border-radius: 2px; object-fit: cover; filter: sepia(0.25) saturate(0.85); background: rgba(246, 239, 221, 0.6); }
+.party-stash .ps-nm { font-size: 20px; min-width: 0; }
+.party-stash .ps-lead { border-bottom: 1px dotted rgba(42, 32, 24, 0.5); transform: translateY(-5px); }
+.party-stash .ps-v { font-family: var(--ps-caps); font-size: 16px; color: var(--ps-dim); white-space: nowrap; }
+.party-stash .ps-acts { display: flex; gap: 6px; align-self: center; }
+.party-stash .ps-act { width: auto; height: auto; margin: 0; font-family: var(--ps-caps); font-size: 15px; line-height: 1; color: var(--ps-ink); background: transparent; border: 1px solid rgba(42, 32, 24, 0.7); border-radius: 3px; padding: 5px 10px; min-height: 30px; cursor: pointer; box-shadow: none; }
+.party-stash .ps-act:hover:not(:disabled) { background: rgba(42, 32, 24, 0.08); }
+.party-stash .ps-act:disabled { opacity: 0.45; cursor: default; }
+.party-stash .ps-act:focus-visible, .party-stash .ps-tick:focus-visible, .party-stash .ps-mark:focus-visible, .party-stash .ps-roll:focus-visible { outline: 2px solid var(--ps-rub); outline-offset: 2px; }
+.party-stash .ps-sub { grid-column: 2 / -1; font-style: italic; font-size: 16px; color: var(--ps-muted); margin-top: -2px; }
+.party-stash .ps-ln.ps-share { grid-template-columns: 0 auto minmax(14px, 1fr) auto; }
+.party-stash .ps-stline .ps-nm, .party-stash .ps-stline .ps-v { color: var(--ps-rub); }
+.party-stash .ps-log { display: grid; gap: 6px; margin-top: 10px; }
+.party-stash .ps-logline { display: grid; grid-template-columns: 90px 1fr; gap: 10px; font-size: 17px; border-bottom: 1px dotted rgba(42, 32, 24, 0.35); padding-bottom: 4px; }
+.party-stash .ps-logline span:first-child { color: var(--ps-rub); font-style: italic; }
+
+/* the share-out grid */
+.party-stash .ps-take { width: 100%; border-collapse: collapse; margin: 8px 0 0; color: inherit; font-size: 16px; font-family: var(--ps-read); background: none; border: 0; }
+.party-stash .ps-take thead { background: none; text-shadow: none; border: 0; }
+.party-stash .ps-take, .party-stash .ps-take thead, .party-stash .ps-take tbody, .party-stash .ps-take tr, .party-stash .ps-take th { border: 0 !important; box-shadow: none; }
+.party-stash .ps-take th { font-family: var(--ps-caps); font-weight: 400; font-size: 15px; color: var(--ps-dim); padding: 0 3px 8px; text-align: center; vertical-align: bottom; background: none; border: 0; }
+.party-stash .ps-take th:first-child { text-align: left; }
+.party-stash .ps-take th.ps-st { color: var(--ps-rub); }
+.party-stash .ps-take .ps-thknot { position: static; display: block; width: 24px; height: 24px; margin: 0 auto 2px; }
+.party-stash .ps-take tr { background: none !important; }
+.party-stash .ps-take td { border-top: 1px dotted rgba(42, 32, 24, 0.5); padding: 8px 3px; text-align: center; vertical-align: middle; }
+.party-stash .ps-take td.ps-thing { text-align: left; }
+.party-stash .ps-thing b { display: block; font-size: 19px; font-weight: 400; line-height: 1.15; }
+.party-stash .ps-thing i { display: block; font-size: 15px; color: var(--ps-muted); }
+.party-stash .ps-said { display: grid; gap: 2px; margin-top: 4px; }
+.party-stash .ps-said .ps-hand { font-size: 19px; }
+.party-stash .ps-take td.ps-stc { background: rgba(138, 42, 22, 0.06); }
+.party-stash .ps-tick { width: 26px; height: 26px; min-height: 0; margin: 0; padding: 0; display: inline-grid; place-items: center; border: 1.5px solid var(--ps-ink); background: rgba(246, 239, 221, 0.75); border-radius: 2px; cursor: pointer; box-shadow: none;
+  font-family: var(--ps-caps); font-size: 16px; color: var(--ps-rub); line-height: 1; }
+.party-stash .ps-tick::before { content: ""; position: absolute; }
+.party-stash .ps-tick.ps-on:not(.ps-n)::after { content: ""; width: 11px; height: 6px; border-left: 2.5px solid var(--ps-rub); border-bottom: 2.5px solid var(--ps-rub); transform: translateY(-2px) rotate(-45deg); }
+.party-stash .ps-tick.ps-claim-need { box-shadow: 0 0 0 3px rgba(246, 239, 221, 0.9), 0 0 0 5px var(--ps-rub); }
+.party-stash .ps-tick.ps-claim-want { box-shadow: 0 0 0 3px rgba(246, 239, 221, 0.9), 0 0 0 4.5px var(--ps-accent); }
+.party-stash .ps-roll { width: auto; height: auto; margin: 6px 0 0; font-family: var(--ps-caps); font-size: 14px; letter-spacing: 0.04em; color: var(--ps-rub); background: transparent; border: 1px solid var(--ps-rub); border-radius: 3px; padding: 4px 9px; cursor: pointer; line-height: 1; }
+.party-stash .ps-coinbig { font-family: var(--ps-display); font-size: 31px; text-align: center; margin: 4px 0; }
+.party-stash .ps-cut { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; font-size: 18px; margin: 6px 0 8px; }
+.party-stash .ps-sel { width: auto; font-family: var(--ps-read); font-size: 17px; height: 36px; padding: 0 8px; border: 1px solid #a8977a; background: rgba(230, 218, 191, 0.85); color: var(--ps-ink); border-radius: 2px; }
+
+/* the claim page */
+.party-stash .ps-claims { display: grid; margin-top: 10px; }
+.party-stash .ps-claimrow { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 10px; row-gap: 6px; align-items: center; padding: 10px 0; border-bottom: 1px dotted rgba(42, 32, 24, 0.45); }
+.party-stash .ps-cname b { display: block; font-size: 20px; font-weight: 400; line-height: 1.15; }
+.party-stash .ps-cname i { font-size: 15px; color: var(--ps-muted); }
+.party-stash .ps-marks { display: inline-flex; border: 1px solid var(--ps-ink); border-radius: 3px; overflow: hidden; }
+.party-stash .ps-mark { width: auto; height: auto; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-family: var(--ps-caps); font-size: 15px; color: var(--ps-ink); padding: 8px 12px; min-height: 40px; cursor: pointer; line-height: 1; }
+.party-stash .ps-mark + .ps-mark { border-left: 1px solid var(--ps-ink); }
+.party-stash .ps-mark.ps-on { background: var(--ps-plate); color: #f1e8d2; }
+.party-stash .ps-note { grid-column: 2 / -1; height: 38px; font-family: var(--ps-handf); font-weight: 600; font-size: 20px; color: var(--ps-hand); background: rgba(246, 239, 221, 0.6); border: 0; border-bottom: 1px solid rgba(42, 32, 24, 0.5); border-radius: 0; padding: 0 6px; }
+.party-stash .ps-note::placeholder { font-family: var(--ps-read); font-style: italic; font-weight: 400; font-size: 16px; color: var(--ps-muted); }
+
+/* dialogs and chat */
+/* 0.13.2: the questions (ask the GM, which shop, pick a hero) wear the book's type: Garamond to read, Fell SC on the title and
+   buttons, the book's rubric red on the title line. Colours otherwise stay Foundry's, so they read on the dark and the light theme. */
+.party-stash-dialog .window-content { font-family: "PS Garamond", "EB Garamond", Georgia, serif; font-size: 16px; line-height: 1.4; }
+.party-stash-dialog .window-content p { margin: 0 0 8px; }
+.party-stash-dialog .window-header .window-title { font-family: "PS Fell SC", "IM Fell English SC", Georgia, serif; font-size: 17px; letter-spacing: 0.02em; }
+.party-stash-dialog .window-header { border-bottom: 2px solid #8a2a16; }
+.party-stash-dialog footer button, .party-stash-dialog .form-footer button { font-family: "PS Fell SC", "IM Fell English SC", Georgia, serif; font-size: 16px; }
+.party-stash-dialog .ps-coinform { display: flex; gap: 8px; }
+.party-stash-dialog .ps-coinform input { flex: 1; }
+.party-stash-chat ul { margin: 4px 0 0; padding-left: 18px; }
+.party-stash-chat p { margin: 4px 0; }
+@media (prefers-reduced-motion: reduce) { .party-stash * { transition: none !important; animation: none !important; } }
+
+/* 0.2.0: away heroes, kept shares, ask first */
+.party-stash .ps-colname { width: auto; height: auto; min-height: 0; margin: 0; padding: 2px 2px; background: none; border: 0; box-shadow: none; cursor: pointer; font-family: var(--ps-caps); font-size: 15px; line-height: 1.15; color: inherit; display: grid; justify-items: center; }
+.party-stash .ps-colname:hover { text-decoration: underline; text-underline-offset: 3px; }
+.party-stash .ps-colname:focus-visible { outline: 2px solid var(--ps-rub); outline-offset: 2px; }
+.party-stash .ps-colname small { font-family: var(--ps-read); font-style: italic; font-size: 13px; color: var(--ps-muted); }
+.party-stash th.ps-awaycol { opacity: 0.6; }
+.party-stash td.ps-awaycol { background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(42, 32, 24, 0.07) 6px 7px); }
+.party-stash .ps-owed { margin: 6px 0 0; }
+.party-stash .ps-askline, .party-stash .ps-awaynote { font-size: 16px; text-align: center; margin-top: 6px; }
+.party-stash .ps-ln.ps-owedln { grid-template-columns: auto minmax(14px, 1fr) auto auto; }
+
+/* ---- 0.3.0: the Ledger of the Mists (Strahd, the owner's pick A): the Bestiary's grey ledger paper and dark board, a red
+   double margin down each leaf, small capitals, the purse struck in wax, a red seal on what is kept, the Blood bar ---- */
+.party-stash .ps-margin { display: none; }
+.party-stash .ps-cover.ps-look-gothic {
+  --ps-board: #2a1418; --ps-board-img: url(../assets/gothic/cover.jpg); --ps-paper: #dcdad6; --ps-paper-img: url(../assets/gothic/paper.jpg);
+  --ps-bar: #4a0f13; --ps-bar-field: #2a0a0d; --ps-trim: #d8d2c8; --ps-on-bar: #efe9e4;
+  --ps-ink: #141114; --ps-dim: #3a3438; --ps-muted: #4a4248; --ps-title: #8a1418; --ps-rub: #8a1418; --ps-accent: #8a1418; --ps-hand: #2a1830;
+  --ps-plate: #4a0f13; --ps-display: "PS Fell SC", "IM Fell English SC", Georgia, serif;
+}
+.party-stash .ps-look-gothic .ps-rule, .party-stash .ps-look-gothic .ps-knot { display: none; }
+.party-stash .ps-look-gothic .ps-margin { display: block; position: absolute; top: 0; bottom: 0; left: 22px; border-left: 3px double rgba(138, 20, 24, 0.55); pointer-events: none; }
+.party-stash .ps-look-gothic .ps-book:not(.solo) .ps-leaf:last-child .ps-margin { left: auto; right: 22px; }
+.party-stash .ps-look-gothic .ps-page { inset: 46px 44px 56px 56px; }
+.party-stash .ps-look-gothic .ps-book:not(.solo) .ps-leaf:last-child .ps-page { inset: 46px 56px 56px 44px; }
+.party-stash .ps-look-gothic .ps-folio { left: 56px; right: 56px; }
+.party-stash .ps-look-gothic .ps-pg::before, .party-stash .ps-look-gothic .ps-pg::after { content: none; }
+.party-stash .ps-look-gothic .ps-ttl { font-size: 36px; }
+.party-stash .ps-look-gothic .ps-hd { font-size: 19px; letter-spacing: 0.04em; }
+.party-stash .ps-look-gothic .ps-bb.ps-on, .party-stash .ps-look-gothic .ps-bb.ps-main { border-color: var(--ps-trim); color: #ffffff; box-shadow: inset 0 -2px 0 var(--ps-trim); }
+/* the purse in wax */
+.party-stash .ps-look-gothic .ps-tag { background: none; box-shadow: none; color: var(--ps-ink); text-shadow: none; font-family: var(--ps-display); font-size: 22px; padding: 2px 6px; gap: 8px; align-items: center; }
+.party-stash .ps-look-gothic .ps-tag::before { content: ""; width: 34px; height: 34px; flex: none; background: url(../assets/gothic/hunters-on-s.webp) center / contain no-repeat; }
+.party-stash .ps-look-gothic .ps-tag.ps-coin-sp::before { background-image: url(../assets/gothic/folk-on-s.webp); }
+.party-stash .ps-look-gothic .ps-tag.ps-coin-cp::before { background-image: url(../assets/gothic/few-on-s.webp); }
+.party-stash .ps-look-gothic .ps-tag small { color: var(--ps-dim); }
+/* a red seal on what is kept */
+.party-stash .ps-look-gothic .ps-held { display: inline-flex; align-items: center; gap: 5px; }
+.party-stash .ps-look-gothic .ps-held::before { content: ""; width: 20px; height: 20px; background: url(../assets/gothic/few-on-s.webp) center / contain no-repeat; }
+.party-stash .ps-look-gothic .ps-tick { background: rgba(240, 238, 234, 0.75); }
+.party-stash .ps-look-gothic .ps-tick.ps-claim-want { box-shadow: 0 0 0 3px rgba(240, 238, 234, 0.9), 0 0 0 4.5px #4a4248; }
+.party-stash .ps-look-gothic .ps-take td.ps-stc { background: rgba(138, 20, 24, 0.05); }
+.party-stash .ps-look-gothic .ps-mark.ps-on { background: #4a0f13; }
+.party-stash .ps-look-gothic .ps-sel { background: rgba(232, 230, 226, 0.9); }
+.party-stash .ps-awayline { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; margin: 8px 0 0; font-style: italic; color: var(--ps-muted); }
+.party-stash .ps-awayline .ps-back { display: inline; font-size: 15px; color: var(--ps-dim); text-decoration: underline dotted; text-underline-offset: 3px; }
+.party-stash .ps-tokenline { display: flex; justify-content: center; margin-top: 8px; }
+
+/* 0.10.0 (the owner's picks A and B): the counting table on The hold, steppers on stacks, and Move between. */
+.party-stash .ps-count { display: grid; gap: 8px; margin: 10px 0 6px; padding: 10px 12px; border: 1px solid rgba(42, 32, 24, 0.35); border-radius: 3px; background: rgba(246, 239, 221, 0.38); }
+.party-stash .ps-cpurses { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.party-stash .ps-cpurse { display: grid; gap: 2px; align-content: start; min-width: 0; }
+.party-stash .ps-cpurse h4 { margin: 0 0 3px; border: 0; font-family: var(--ps-display); font-weight: 400; font-size: 18px; line-height: 1.1; color: var(--ps-ink); }
+.party-stash .ps-cwho { width: 100%; height: auto; font-family: var(--ps-display); font-size: 16px; color: var(--ps-ink); background: transparent; border: 0; border-bottom: 1px solid rgba(42, 32, 24, 0.5); border-radius: 0; padding: 0 0 2px; }
+.party-stash .ps-crow { display: grid; grid-template-columns: minmax(0, 1fr) 4ch 4ch; gap: 8px; align-items: baseline; font-size: 15px; font-variant-numeric: tabular-nums; }
+.party-stash .ps-cd { font-style: italic; color: var(--ps-dim); }
+.party-stash .ps-cn { text-align: right; }
+.party-stash .ps-chead { font-size: 12px; font-style: italic; color: var(--ps-dim); }
+.party-stash .ps-chead .ps-ca { font-weight: 400; color: var(--ps-dim); }
+/* 0.13.4: the small-caps face draws old-style figures ("• I •" for page 1); page numbers use lining figures */
+.party-stash .ps-folio .ps-pg { font-family: "PS Garamond", "EB Garamond", Georgia, serif; font-variant-numeric: lining-nums; }
+.party-stash .ps-ca { text-align: right; font-weight: 600; color: var(--ps-muted); }
+.party-stash .ps-ca.ps-cup { color: #2f6b34; } .party-stash .ps-ca.ps-cdown { color: var(--ps-rub); } .party-stash .ps-ca.ps-cbad { color: var(--ps-rub); opacity: 0.7; }
+.party-stash .ps-carrow { display: grid; align-content: center; justify-items: center; gap: 2px; font-size: 22px; line-height: 1; color: var(--ps-rub); }
+.party-stash .ps-carrow small { font-size: 12.8px; font-style: italic; color: var(--ps-dim); white-space: nowrap; }
+.party-stash .ps-cboxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 6px; }
+.party-stash .ps-cbox { display: grid; gap: 2px; font-style: italic; font-size: 13px; color: var(--ps-dim); text-align: center; }
+.party-stash .ps-cbox input { width: 100%; height: 30px; text-align: center; font-family: var(--ps-read); font-size: 17px; font-style: normal; color: var(--ps-ink); background: rgba(250, 246, 236, 0.85); border: 1px solid rgba(42, 32, 24, 0.6); border-radius: 2px; }
+.party-stash .ps-cbox input:focus-visible { outline: 2px solid var(--ps-rub); outline-offset: 1px; }
+.party-stash .ps-cquick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.party-stash .ps-dir { display: inline-flex; border: 1px solid rgba(42, 32, 24, 0.7); border-radius: 3px; overflow: hidden; }
+.party-stash .ps-dir button { width: auto; height: auto; margin: 0; border: 0; border-radius: 0; background: transparent; font-family: var(--ps-caps); font-size: 15px; line-height: 1; color: var(--ps-ink); padding: 6px 10px; }
+.party-stash .ps-dir button.ps-on { background: var(--ps-ink); color: var(--ps-paper); }
+.party-stash .ps-act.ps-go { border-color: var(--ps-rub); color: var(--ps-rub); font-weight: 600; }
+.party-stash .ps-cnote { font-style: italic; font-size: 14px; color: var(--ps-dim); min-height: 1em; }
+.party-stash .ps-cnote:empty { display: none; }
+.party-stash .ps-step { display: inline-flex; align-items: center; border: 1px solid rgba(42, 32, 24, 0.7); border-radius: 3px; align-self: center; }
+.party-stash .ps-step button { width: 24px; height: 24px; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--ps-ink); font-size: 15px; line-height: 1; }
+.party-stash .ps-step button:disabled { opacity: 0.35; }
+.party-stash .ps-step b { min-width: 22px; text-align: center; font-variant-numeric: tabular-nums; border-inline: 1px solid rgba(42, 32, 24, 0.5); padding: 2px 4px; }
+.party-stash .ps-move { display: grid; gap: 10px; margin-top: 8px; }
+.party-stash .ps-party { display: flex; flex-wrap: wrap; gap: 6px; }
+.party-stash .ps-who { width: auto; min-width: 118px; height: auto; margin: 0; display: grid; gap: 1px; text-align: left; padding: 5px 30px 5px 8px; background: rgba(246, 239, 221, 0.45); border: 1px solid rgba(42, 32, 24, 0.35); border-radius: 3px; color: var(--ps-ink); font-family: var(--ps-read); font-size: 15px; line-height: 1.2; position: relative; }
+.party-stash .ps-who small { font-size: 12.8px; color: var(--ps-dim); }
+.party-stash .ps-who em { position: absolute; top: 5px; right: 7px; font-size: 12px; color: var(--ps-rub); }
+.party-stash .ps-who.ps-from, .party-stash .ps-who.ps-to { border-color: var(--ps-rub); box-shadow: inset 3px 0 0 var(--ps-rub); }
+.party-stash .ps-who:focus-visible { outline: 2px solid var(--ps-rub); outline-offset: 2px; }
+.party-stash .ps-mwork { display: grid; gap: 8px; min-width: 0; align-content: start; }
+.party-stash .ps-mhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--ps-display); font-size: 18px; }
+.party-stash .ps-mcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.party-stash .ps-mcol { display: grid; gap: 4px; align-content: start; padding: 6px 8px; border: 1px solid rgba(42, 32, 24, 0.3); border-radius: 3px; background: rgba(246, 239, 221, 0.35); max-height: 172px; overflow-y: auto; }
+.party-stash .ps-mcol:not(.ps-giving) { opacity: 0.8; }
+.party-stash .ps-mcol h4 { margin: 0 0 2px; border: 0; color: var(--ps-ink); display: flex; justify-content: space-between; gap: 6px; font-family: var(--ps-display); font-weight: 400; font-size: 16px; }
+.party-stash .ps-mcol h4 small { font-family: var(--ps-read); font-size: 12.8px; color: var(--ps-dim); }
+.party-stash .ps-mit { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 6px; align-items: center; font-size: 15px; }
+.party-stash .ps-mit .ps-nm { overflow-wrap: anywhere; }
+.party-stash .ps-receipt { padding: 7px 9px; border: 1px dashed rgba(42, 32, 24, 0.55); border-radius: 2px; background: rgba(250, 246, 236, 0.55); font-style: italic; font-size: 15px; }
+.party-stash .ps-look-gothic .ps-count, .party-stash .ps-look-gothic .ps-mcol, .party-stash .ps-look-gothic .ps-who { background: rgba(240, 238, 234, 0.4); }
+.party-stash .ps-look-gothic .ps-ca.ps-cup { color: #3d5a3f; }
+.party-stash .ps-swap { align-self: center; }
+
+/* 0.11.0: a long setting's one short line in Foundry's Configure Settings, and its whole explanation behind a small ? that opens under it. */
+details.ps-help { display: inline; }
+details.ps-help > summary { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 4px; border: 1px solid currentColor; border-radius: 50%;
+  font-size: 11px; font-style: normal; font-weight: 600; line-height: 1; list-style: none; cursor: help; opacity: 0.75; vertical-align: 1px; }
+details.ps-help > summary::-webkit-details-marker { display: none; }
+details.ps-help > summary:is(:hover, :focus-visible) { opacity: 1; }
+details.ps-help[open] > summary { opacity: 1; }
+details.ps-help > .ps-help-full { display: block; margin-top: 4px; }
+/* 0.13.5: the same for counts in a tick box and coin amounts ("19 gp 1 sp" read "19 gp I sp"): lining figures, small caps kept */
+.party-stash .ps-tick.ps-n, .party-stash .ps-v { font-family: "PS Garamond", "EB Garamond", Georgia, serif; font-variant-caps: small-caps; font-variant-numeric: lining-nums; }
+
+/* ---- 0.16.0: pay from the stash (the owner's look A): a Pay from switch in a shop window's purse line, and the card in
+   chat. The Raiders sea blue by default, the Ledger of the Mists' blood red and small capitals in the Strahd look ---- */
+.ps-payfrom { --ps-pay-on: #2f4a66; --ps-pay-on-ink: #f1e8d2; --ps-pay-face: "PS Fell SC", "IM Fell English SC", Georgia, serif;
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; flex: 1 0 100%; margin: 4px 0 2px; font-family: var(--ps-pay-face); }
+.merchant-bottom-row:has(> .ps-payfrom) { flex-wrap: wrap; row-gap: 2px; }
+.ps-payfrom.ps-look-gothic { --ps-pay-on: #8a1418; --ps-pay-on-ink: #efe9e4; }
+.ps-payfrom.ps-look-plain { --ps-pay-on: #3b4a5e; --ps-pay-on-ink: #ffffff; --ps-pay-face: inherit; }
+.ps-payfrom-k { font-style: italic; opacity: 0.8; font-size: 14px; }
+.ps-payfrom .ps-seg { display: inline-flex; border: 1px solid rgba(42, 32, 24, 0.45); border-radius: 20px; overflow: hidden; background: rgba(244, 236, 215, 0.92); }
+.ps-payfrom .ps-seg button { all: unset; box-sizing: border-box; cursor: pointer; padding: 5px 12px; min-height: 30px; font: 14px/1.3 var(--ps-pay-face); color: #2a2018; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+.ps-payfrom .ps-seg button + button { border-left: 1px solid rgba(42, 32, 24, 0.3); }
+.ps-payfrom .ps-seg button.ps-on { background: var(--ps-pay-on); color: var(--ps-pay-on-ink); }
+.ps-payfrom .ps-seg button:focus-visible { outline: 2px solid var(--ps-pay-on); outline-offset: -3px; }
+.ps-payfrom.ps-look-gothic .ps-seg { background: rgba(220, 218, 214, 0.95); border-color: rgba(20, 17, 20, 0.5); }
+.ps-payfrom.ps-look-gothic .ps-seg button { color: #141114; letter-spacing: 0.02em; }
+.ps-payfrom.ps-look-gothic .ps-seg button.ps-on { color: var(--ps-pay-on-ink); }
+.merchant-right-pane .merchant-bottom-row .ps-payfrom .ps-seg button > :is(span, i), .ps-payfrom .ps-seg button > :is(span, i) { color: inherit; }
+/* 0.16.0 review: the chosen side reads plainly whatever the shop's dress sets on the purse line, and while the stash pays the
+   hero's "can't afford" marks are not the stash's (a buy the stash cannot cover says so). */
+.ps-payfrom .ps-seg button.ps-on, .ps-payfrom .ps-seg button.ps-on * { color: var(--ps-pay-on-ink) !important; opacity: 1 !important; }
+.ps-paying-stash .price-container small.cant-afford, .ps-paying-stash .price-container .cant-afford { color: inherit !important; opacity: 1 !important; }
+.ps-paying-stash .fa-shopping-cart { color: #2f4a66; }
+.ps-paying-stash:has(.ps-payfrom.ps-look-gothic) .fa-shopping-cart { color: #8a1418; }
+
+.ps-paycard { --ps-pay-title: #7a2e14; --ps-pay-rub: #8a2a16; --ps-pay-face: "PS Fell SC", "IM Fell English SC", Georgia, serif;
+  font-family: "PS Garamond", "EB Garamond", Georgia, serif; font-size: 14px; line-height: 1.4; }
+.ps-paycard.ps-look-gothic { --ps-pay-title: #8a1418; --ps-pay-rub: #8a1418; border-left: 3px double rgba(138, 20, 24, 0.55); padding-left: 8px; }
+.ps-paycard.ps-look-plain { --ps-pay-title: inherit; --ps-pay-rub: #8a2a16; --ps-pay-face: inherit; font-family: inherit; }
+.ps-paycard.ps-look-plain .ps-pay-head { font-weight: 600; }
+.ps-paycard .ps-pay-head { font: 17px/1.25 var(--ps-pay-face); color: var(--ps-pay-title); margin: 0 0 4px; }
+.ps-paycard p { margin: 2px 0; }
+.ps-paycard .ps-pay-note, .ps-paycard .ps-pay-hint { font-style: italic; opacity: 0.8; font-size: 13px; }
+.ps-paycard .ps-pay-acts { display: flex; gap: 6px; margin: 6px 0 2px; }
+.ps-paycard .ps-pay-undo { flex: 0 0 auto; width: auto; min-height: 30px; padding: 3px 14px; font: 14px var(--ps-pay-face); color: var(--ps-pay-rub); border: 1px solid var(--ps-pay-rub); border-radius: 4px; background: rgba(247, 242, 228, 0.9); line-height: 1.2; text-transform: none; letter-spacing: 0.02em; }
+.ps-paycard .ps-pay-undo:disabled { opacity: 0.5; }
+.ps-paycard.ps-pay-isundone .ps-pay-head, .ps-paycard.ps-pay-isundone .ps-pay-coin { text-decoration: line-through; opacity: 0.65; }
+.ps-paycard .ps-pay-undone { font-style: italic; }
