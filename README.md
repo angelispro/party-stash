@@ -6,10 +6,12 @@ Needs **Item Piles** (3.2 or later, with socketlib and libWrapper) and the **dnd
 
 ## Install and first use
 
-1. Install the zip (it holds one folder, `party-stash`) and enable Party Stash with Item Piles in your world.
-2. As GM, press the sack on the left bar (token controls) once. That makes the stash.
-3. Press **Put the stash on this scene** in the stash window if you want its chest on the map.
-4. Players press the same sack to see the stash, put things in from their sheet, and take things out.
+1. On Foundry's setup screen, open **Add-on Modules**, press **Install Module**, and paste this into **Manifest URL**:
+   `https://github.com/angelispro/party-stash/releases/latest/download/module.json`
+2. Launch your world, open **Manage Modules**, turn on Party Stash (and Item Piles, which it needs), and save.
+3. As GM, press the sack on the left bar (token controls) once. That makes the stash.
+4. Press **Put the stash on this scene** in the stash window if you want its chest on the map.
+5. Players press the same sack to see the stash, put things in from their sheet, and take things out.
 
 ## The stash
 
@@ -17,9 +19,9 @@ Press the sack on the left bar (token controls). The first time, the GM's press 
 
 **Who sees the stash:** every player of a party hero gets Observer on the stash, kept in step by itself as the Party folder changes. Nobody else sees it. Every move goes through Party Stash's or Item Piles' windows, so every move is logged.
 
-**On the map:** the GM's *Put the stash on this scene* (on the stash's page) drops its token, an Item Piles pile linked to the stash, painted as a sea chest: weathered oak and rusted iron with the Hunters' Log knot, or black wood and a red wax seal on a Strahd table (it follows the Book setting; a picture you choose yourself is kept). Double-clicking it opens Party Stash for anyone in the party, from anywhere on the scene. Players can also drop things on the token.
+**On the map:** the GM's *Put the stash on this scene* (on the stash's page) drops its token, an Item Piles pile linked to the stash, painted as a sea chest: weathered oak and rusted iron with a carved knot, or black wood and a red wax seal with the Gothic book (it follows the Book setting; a picture you choose yourself is kept). Double-clicking it opens Party Stash for anyone in the party, from anywhere on the scene. Players can also drop things on the token.
 
-**The party** is every actor in your Actor folder named **Party** (or below it), the same folder Angel's Emporium and Ancestral Weapons read, plus each player's assigned character. With neither, it is every character a player owns.
+**The party** is every actor in your Actor folder named **Party** (or below it), the same folder Angel's Emporium reads, plus each player's assigned character. With neither, it is every character a player owns.
 
 - The stash is one page of the party's book: the coin on top, then every thing grouped as Arms, Draughts and scrolls, Gear, and To sell. Each line says who put it in and when, and marks what's new since you last looked.
 - **Put things in:** drag a thing from your character sheet onto the window. If the GM puts the stash's token on a map, you can also drop a thing from your sheet onto the token. (Double-clicking the token opens Party Stash, not Item Piles' own window.)
@@ -54,7 +56,7 @@ Anything left unticked goes to the stash. So does any coin that won't split even
 - **Taking from the stash:** players take freely, or ask the GM first.
 - **Pay from the stash in shops:** the Pay from switch in shop windows (on by default). Off, nobody pays from the stash in a shop window.
 - **Paying from the stash: players ask first:** a player's purchase with the stash's coin waits for the GM's yes (off by default).
-- **Book:** the Hunters' Log (Raiders), the Ledger of the Mists (Strahd: grey ledger paper, a red margin, the purse in wax) or a plain book. Automatic follows Lorekeeper's own book, else the Raiders modules or a Strahd world.
+- **Book:** Norse (the Hunters' Log), Gothic (the Ledger of the Mists: grey ledger paper, a red margin, the purse in wax) or a plain book. Automatic follows the style picked in Lorekeeper, or is the plain book without it.
 
 ## For other modules
 
@@ -65,8 +67,6 @@ Fonts are under the SIL Open Font License; see `assets/fonts/OFL.txt`.
 ## Beta, help and license
 
 Runs on Foundry 13, dnd5e 5.0 or later. On Foundry 14 it opens and its main windows work, but it has not been fully checked there.
-
-Install: in Foundry's Add-on Modules tab press **Install Module** and paste the manifest link from the latest release.
 
 This is a public beta: back up your world before you install it. Party Stash was built with a lot of help from an AI assistant, code and words both. Report a problem on the repository's Issues page with your Foundry and dnd5e versions and any red lines from the console (F12).
 
