@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.2 (public beta)
+
+From 0.17.1, a reload is enough.
+
+- Nothing changes at your table: one more campaign module is recognised when the book picks its look.
+
 ## 0.17.1 (public beta)
 
 - **The Book setting names its books by style:** Norse, Gothic or plain. Automatic follows the style picked in Lorekeeper.

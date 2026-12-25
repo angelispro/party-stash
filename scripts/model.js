@@ -246,7 +246,7 @@
   };
 
   /**
-   * Who the party is (0.3.1: the table's Leif and Halvard had no assigned character, so assigned-only left them out).
+   * Who the party is (0.3.1: the table's Erling and Halvard had no assigned character, so assigned-only left them out).
    * As Angel's Emporium and Ancestral Weapons read it: every actor in an Actor folder named "Party" (or below it), plus
    * each player's assigned character; failing both, every character a player owns. `actors` are
    * { id, type, inParty, owners: [userId], stash }; `users` are { id, isGM, characterId }. Returns actor ids in order.
@@ -297,14 +297,14 @@
   /**
    * Which campaign book to wear, as Bestiary and Table Dock read it. The GM's pick wins; then Lorekeeper's own book
    * (`lkTheme`: norse, gothic, ...); then the Raiders modules (the Hunters' Log) or a Strahd world (the Ledger of the
-   * Mists: Consecration Forge on, or a world named for Strahd, Barovia or Ravenloft); else the plain book.
+   * Mists: Relics of Barovia on, or the Consecration Forge it took in, or a world named for Strahd, Barovia or Ravenloft); else the plain book.
    */
   S.campaignLook = ({ setting = "auto", modules = [], world = "", lkTheme = null } = {}) => {
     if (["norse", "gothic", "plain"].includes(setting)) return setting;
     if (lkTheme === "norse" || lkTheme === "gothic") return lkTheme;
     const on = new Set(modules);
     if (on.has("rotss-suite") || on.has("raiders-campaign-journals")) return "norse";
-    if (on.has("consecration-forge") || /strahd|barovia|ravenloft/i.test(String(world))) return "gothic";
+    if (on.has("relics-of-barovia") || on.has("consecration-forge") || /strahd|barovia|ravenloft/i.test(String(world))) return "gothic";
     return "plain";
   };
 
@@ -351,7 +351,7 @@
   S.isNothing = (a = {}) => S.toCp(a) === 0;
   /**
    * The receipt line a move shows before it is made (pure): what goes to whom, and what each side will hold after.
-   * "To Leif Luta: 2 Bloodstones and 20 gp. Leif Luta will hold 53 gp; the stash 123 gp 7 sp 5 cp."
+   * "To Erling Luta: 2 Bloodstones and 20 gp. Erling Luta will hold 53 gp; the stash 123 gp 7 sp 5 cp."
    * `things` are names already counted ("2 Bloodstones"); `fromName`/`toName` as shown; `after` the purses after.
    */
   S.receipt = ({ toName = "", fromName = "", things = [], amount = {}, after = null, none = "nothing" } = {}) => {
