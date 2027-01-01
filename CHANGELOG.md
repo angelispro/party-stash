@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.3 (public beta)
+
+A reload is enough.
+
+- **Works on Foundry 14** with D&D 5e 6, as well as Foundry 13.
+
 ## 0.17.2 (public beta)
 
 From 0.17.1, a reload is enough.
